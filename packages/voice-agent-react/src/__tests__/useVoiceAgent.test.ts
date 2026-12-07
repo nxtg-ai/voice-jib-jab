@@ -35,8 +35,10 @@ const {
   const mockStopAudio = vi.fn();
   const mockCancelAudio = vi.fn();
 
+  // `function`, not an arrow: vitest >=3 mocks are only constructible (`new`)
+  // when the implementation is a function/class, and the hook does `new VoiceClient(...)`.
   const MockVoiceClient = vi.fn().mockImplementation(
-    (_options: unknown, callbacks: VoiceClientCallbacks) => {
+    function (_options: unknown, callbacks: VoiceClientCallbacks) {
       capturedCallbacks = {};
       Object.assign(capturedCallbacks, callbacks);
       return {
